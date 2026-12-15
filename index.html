@@ -3,6 +3,17 @@ layout: default
 title: Home
 ---
 
+<nav class="site-nav">
+  <a class="brand" href="{{ '/' | relative_url }}">int2Eh<span>://</span></a>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#writing">writing</a>
+    <a href="#projects">projects</a>
+    <a href="#elsewhere">elsewhere</a>
+  </div>
+</nav>
+
+<div class="intro-mark">
 <pre class="cow">
         (__)
         (oo)
@@ -10,22 +21,22 @@ title: Home
  / |    ||
 *  /\\---/\\
    ~~   ~~
-
-this cow has read more CPU manuals than you.
 </pre>
+<p class="cow-caption">this cow has read more CPU manuals than you. still can't center a div.</p>
+</div>
 
-<header>
+<header id="about" class="intro">
+  <p class="eyebrow">PERSONAL NOTES / EST. whenever</p>
   <h1>Matheus Santos</h1>
-  <p class="muted">x86 · processor architecture · low-level stuff</p>
+  <p class="tagline">x86 · processor architecture · low-level stuff</p>
+  <p class="intro-copy">I read manuals so you don't have to. You're welcome. I also make mistakes, just with more hexadecimal involved.</p>
 </header>
 
-<section>
-  <h2>projects</h2>
-  <p><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> <span class="muted">— Windows internals.</span></p>
-</section>
-
-<section>
-  <h2>writing</h2>
+<section id="writing">
+  <div class="section-heading">
+    <h2>writing</h2>
+    <span class="muted">// words, not bytes</span>
+  </div>
   {% if site.posts.size > 0 %}
     <ul class="posts">
       {% for post in site.posts %}
@@ -36,12 +47,28 @@ this cow has read more CPU manuals than you.
       {% endfor %}
     </ul>
   {% else %}
-    <p class="muted">Nothing here yet. The CPU manuals aren't going to read themselves.</p>
+    <p class="empty-note">No articles yet. The silence is probably a feature.</p>
   {% endif %}
 </section>
 
-<footer class="links">
-  <a href="https://github.com/lnt2eh">github</a>
-  <a href="https://medium.com/@int2Eh">medium</a>
-  <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
+<section id="projects">
+  <div class="section-heading">
+    <h2>projects</h2>
+    <span class="muted">// questionable life choices</span>
+  </div>
+  <p><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> <span class="muted">— Windows internals. Because user mode was getting too comfortable.</span></p>
+</section>
+
+<section class="small-note">
+  <p>Currently interested in processor architecture, operating systems, assembly and figuring out why something that should work doesn't.</p>
+</section>
+
+<footer id="elsewhere">
+  <span class="muted">find me elsewhere:</span>
+  <div class="links">
+    <a href="https://github.com/lnt2eh">github</a>
+    <a href="https://medium.com/@int2Eh">medium</a>
+    <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
+  </div>
+  <p class="footer-joke">No cookies. No newsletter. No growth hacking. Just text.</p>
 </footer>
