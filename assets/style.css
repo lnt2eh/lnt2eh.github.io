@@ -1,40 +1,76 @@
 :root {
   color-scheme: dark;
-  --bg: #111;
-  --fg: #d6d6d0;
-  --muted: #85857e;
-  --link: #a8c686;
-  --line: #33332e;
+  --bg: #10110f;
+  --panel: #151713;
+  --fg: #d8d9cf;
+  --muted: #858a7c;
+  --link: #b5d18d;
+  --accent: #d5e6a8;
+  --line: #30352b;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scroll-behavior: smooth; }
 body {
-  max-width: 760px;
-  margin: 64px auto;
-  padding: 0 24px;
-  background: var(--bg);
+  max-width: 790px;
+  margin: 0 auto;
+  padding: 0 28px 60px;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 50% -15%, rgba(125, 153, 83, .13), transparent 58%),
+    linear-gradient(rgba(160, 180, 130, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 180, 130, .025) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
   color: var(--fg);
   font: 15px/1.75 "Courier New", Courier, monospace;
 }
 a { color: var(--link); text-decoration: none; }
-a:hover { color: #e1efce; text-decoration: underline; }
-.cow { color: #c8d8b7; font-size: 14px; line-height: 1.2; overflow-x: auto; }
-h1 { margin: 28px 0 2px; font-size: 22px; font-weight: normal; }
-h2 { margin: 34px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: normal; }
+a:hover { color: var(--accent); text-decoration: underline; }
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--fg); font-size: 17px; font-weight: bold; }
+.brand span { color: var(--link); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--link); }
+.intro-mark { margin: 44px 0 28px; }
+.cow { color: #c8d8b7; font-size: 14px; line-height: 1.2; overflow-x: auto; margin: 0; }
+.cow-caption { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.intro { padding: 4px 0 20px; }
+.eyebrow { color: var(--link); font-size: 11px; letter-spacing: 1.4px; }
+h1 { margin: 12px 0 2px; font-size: 25px; font-weight: normal; letter-spacing: -1px; }
+.tagline { color: var(--muted); margin-top: 0; }
+.intro-copy { max-width: 620px; margin-top: 24px; }
+section { margin-top: 38px; }
+.section-heading { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+h2 { margin: 0 0 8px; color: var(--accent); font-size: 15px; font-weight: normal; }
+.section-heading .muted { font-size: 11px; }
 p { margin: 8px 0; }
 .muted, time { color: var(--muted); }
 .posts { margin: 0; padding: 0; list-style: none; }
-.posts li { display: flex; gap: 20px; padding: 3px 0; }
-.posts time { flex: 0 0 100px; font-size: 13px; }
-footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); }
-.links a { margin-right: 16px; }
-nav { margin-bottom: 38px; }
+.posts li { display: flex; gap: 20px; padding: 5px 0; }
+.posts time { flex: 0 0 100px; font-size: 12px; }
+.empty-note { color: var(--muted); padding: 10px 0; }
+.small-note { margin-top: 46px; padding: 14px 18px; border-left: 2px solid #718b51; background: rgba(21, 23, 19, .72); color: #aeb3a4; font-size: 13px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
+.links { margin-top: 8px; }
+.links a { margin-right: 18px; }
+.footer-joke { color: #666d60; font-size: 11px; margin-top: 24px; }
+nav:not(.site-nav) { margin-bottom: 38px; }
 .post-header { margin-bottom: 30px; }
 article h2 { margin-top: 32px; }
 article pre, article code { color: #c8d8b7; }
-article pre { padding: 14px; overflow-x: auto; background: #191a17; border: 1px solid var(--line); }
+article pre { padding: 14px; overflow-x: auto; background: #191c17; border: 1px solid var(--line); }
 article img { max-width: 100%; height: auto; }
-@media (max-width: 520px) {
-  body { margin: 36px auto; }
+@media (max-width: 560px) {
+  body { padding: 0 18px 44px; }
+  .site-nav { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .nav-links { gap: 14px; }
   .posts li { display: block; }
   .posts time { display: block; }
+  .section-heading { gap: 8px; flex-wrap: wrap; }
 }
