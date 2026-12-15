@@ -3,15 +3,33 @@ layout: default
 title: Home
 ---
 
-<div class="screen">
-  <main class="terminal">
-    <div class="topline">
-      <span>_int2Eh</span>
-      <span>PERSONAL SYSTEM / EST. 2026</span>
+<div class="retro-page">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>*** WELCOME TO INT2EH'S CORNER OF THE INTERNET ***</span>
+      <span class="online">[ ONLINE ]</span>
     </div>
+    <pre class="wordmark"> _       _   _____    _____ _     
+(_)_ __ | |_|___ /   |___  | |__  
+| | '_ \| __| |_ \     / /| '_ \ 
+| | | | | |_ ___) |   / /_| | | |
+|_|_| |_|\__|____/   /____|_| |_|</pre>
+    <p class="subtitle">LOW LEVEL PROGRAMMING / PROCESSOR ARCHITECTURE / SYSTEMS</p>
+  </header>
 
-    <section class="identity">
-      <pre class="cow"> _________________________________
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#home">[ home ]</a>
+    <a href="#writing">[ writing ]</a>
+    <a href="#projects">[ projects ]</a>
+    <a href="https://github.com/lnt2eh">[ github ]</a>
+    <a href="https://www.linkedin.com/in/int2eh/">[ contact ]</a>
+  </nav>
+
+  <main id="home" class="main-grid">
+    <section class="left-column">
+      <div class="welcome-box">
+        <div class="box-heading">/ README.TXT</div>
+        <pre class="cow"> _________________________________
 / This cow has read more CPU      \
 \ manuals than you.               /
  ---------------------------------
@@ -20,39 +38,49 @@ title: Home
             (__)\       )\/\
                 ||----w |
                 ||     ||</pre>
+        <h1>_int2Eh</h1>
+        <p class="readme-line"><strong>Don't ask me stupid questions. Have a doubt? Research it.</strong></p>
+        <p class="readme-line"><em>Ctrl+C, Ctrl+V is not a personality.</em></p>
+        <p class="readme-line"><em>"ChatGPT, write me a hypervisor." Cool. Enjoy your triple fault.</em></p>
+      </div>
 
-      <h1>_int2Eh</h1>
-      <p class="statement">Don't ask me stupid questions. Have a doubt? Research it.</p>
-      <p class="aside">Ctrl+C, Ctrl+V is not a personality.</p>
-      <p class="aside quote">"ChatGPT, write me a hypervisor." Cool. Enjoy your triple fault.</p>
+      <section id="writing" class="content-box">
+        <div class="box-heading">/ WRITING</div>
+        {% if site.posts.size > 0 %}
+          <ul class="post-list">
+            {% for post in site.posts limit:4 %}
+              <li><span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="quiet">No articles published yet. Check back later.</p>
+        {% endif %}
+      </section>
+
+      <section id="projects" class="content-box">
+        <div class="box-heading">/ PROJECTS</div>
+        <p class="project-line"><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> <span class="quiet">— Windows internals research.</span></p>
+      </section>
     </section>
 
-    <section class="work">
-      <div class="section-label">[ writing ]</div>
-      {% if site.posts.size > 0 %}
-        {% for post in site.posts limit:3 %}
-          <p class="entry"><span>{{ post.date | date: "%Y.%m.%d" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
-        {% endfor %}
-      {% else %}
-        <p class="dim">No articles yet. Go read a manual.</p>
-      {% endif %}
-
-      <div class="section-label projects-label">[ projects ]</div>
-      <p class="entry"><span>GITHUB</span><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a></p>
-    </section>
-
-    <footer>
-      <a href="https://github.com/lnt2eh">github</a>
-      <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
-      <a href="https://medium.com/@int2Eh">medium</a>
-      <span class="status">[ system ready ]</span>
-    </footer>
+    <aside class="right-column">
+      <div class="mascot-frame">
+        <div class="box-heading">/ THE OPERATOR</div>
+        <img src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="int2Eh hooded mascot with neon green eyes" class="mascot">
+        <p class="mascot-caption">IDENTITY: _int2Eh</p>
+      </div>
+      <div class="system-box">
+        <div class="box-heading">/ SYSTEM INFO</div>
+        <p>USER: _int2Eh</p>
+        <p>INTERESTS: x86 / AMD64 / ASM</p>
+        <p>STATUS: <span class="online">DOING RESEARCH</span></p>
+      </div>
+    </aside>
   </main>
 
-  <div class="character-wrap" aria-hidden="true">
-    <img class="character" src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="Mascote de capuz preto com olhos verde-neon">
-    <span class="character-tag">operator: _int2Eh</span>
-  </div>
-
-  <div class="screen-noise" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <span>© {{ site.time | date: "%Y" }} _int2Eh</span>
+    <span>HAND-CRAFTED HTML · NO FRAMEWORKS · NO NONSENSE</span>
+    <span><a href="https://github.com/lnt2eh">source</a></span>
+  </footer>
 </div>
