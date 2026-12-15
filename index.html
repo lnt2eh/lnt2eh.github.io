@@ -5,17 +5,19 @@ title: Home
 
 <div class="home">
   <header class="intro">
-    <img class="mascot" src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="_int2Eh mascot">
-    <pre class="cow">        (__)
+    <div class="identity">
+      <pre class="cow">        (__)
         (oo)
   /------\\/
  / |    ||
 *  /\\---/\\
    ~~   ~~</pre>
-    <h1>_int2Eh</h1>
-    <p>Don't ask me stupid questions. Have a doubt? Research it.</p>
-    <p>Ctrl+C, Ctrl+V is not a personality.</p>
-    <p>"ChatGPT, write me a hypervisor." Cool. Enjoy your triple fault.</p>
+      <h1>_int2Eh</h1>
+      <p>Don't ask me stupid questions. Have a doubt? Research it.</p>
+      <p>Ctrl+C, Ctrl+V is not a personality.</p>
+      <p>"ChatGPT, write me a hypervisor." Cool. Enjoy your triple fault.</p>
+    </div>
+    <img class="mascot" src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="_int2Eh mascot">
   </header>
 
   <nav class="links">
@@ -29,7 +31,7 @@ title: Home
     <h2>writing</h2>
     {% if site.posts.size > 0 %}
       <ul>
-        {% for post in site.posts limit:6 %}
+        {% for post in site.posts limit:5 %}
           <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
         {% endfor %}
       </ul>

@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --bg: #080a08;
+  --bg: #050605;
   --fg: #d0d4cb;
   --muted: #858d7d;
   --green: #a8e85a;
@@ -11,78 +11,80 @@ html, body { min-height: 100%; margin: 0; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font: 14px/1.55 "Courier New", Courier, monospace;
+  font: 15px/1.55 "Courier New", Courier, monospace;
 }
 body > main { min-height: 100vh; }
-a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+a { color: var(--green); text-decoration: none; }
 a:visited { color: #a6b98e; }
-a:hover { color: #e0ffc0; }
+a:hover { text-decoration: underline; }
 .home {
-  position: relative;
-  width: min(760px, calc(100% - 48px));
+  width: min(700px, calc(100% - 48px));
   min-height: 100vh;
   margin: 0 auto;
-  padding: 8vh 0 22px;
+  padding: 36px 0 22px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
-.intro { position: relative; padding: 0 170px 24px 0; }
-.mascot {
-  position: absolute;
-  top: -18px;
-  right: 0;
-  width: 142px;
-  height: 168px;
-  object-fit: contain;
-  object-position: top center;
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  align-items: center;
+  gap: 28px;
 }
+.identity { min-width: 0; }
 .cow {
   margin: 0 0 20px;
   color: var(--green);
   font: 13px/1.08 "Courier New", monospace;
   white-space: pre;
 }
-h1 { margin: 0 0 12px; color: var(--green); font-size: 25px; font-weight: normal; }
-.intro p { margin: 4px 0; }
+.mascot {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+h1 { margin: 0 0 12px; color: var(--green); font-size: 30px; font-weight: normal; }
+.identity p { margin: 7px 0; }
 .links {
-  padding: 12px 0;
+  margin-top: 24px;
+  padding: 13px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  color: var(--muted);
 }
 .articles { margin-top: 28px; }
-.projects { margin-top: 24px; }
-h2 { margin: 0 0 10px; color: var(--muted); font-size: 13px; font-weight: normal; }
+.projects { margin-top: 22px; }
+h2 { margin: 0 0 10px; color: var(--fg); font-size: 18px; font-weight: bold; }
 ul { margin: 0; padding: 0; list-style: none; }
-li { display: flex; gap: 18px; padding: 3px 0; }
-time { flex: 0 0 88px; color: var(--muted); font-size: 12px; }
+li { display: flex; gap: 18px; padding: 4px 0; }
+time { flex: 0 0 90px; color: var(--muted); font-size: 12px; }
 .projects p, .muted { margin: 0; color: var(--muted); }
 footer {
-  margin-top: auto;
-  padding-top: 18px;
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 11px;
 }
-.post-header { margin: 8vh 0 28px; }
-.post-header h1 { font-size: 25px; }
-article { max-width: 760px; margin: 0 auto; padding: 5vh 24px 48px; line-height: 1.7; }
-article h2, article h3 { margin-top: 2em; color: var(--green); }
-article pre, article code { color: #c9e6a8; }
-article pre { overflow-x: auto; padding: 14px; border: 1px solid var(--line); }
-article img { max-width: 100%; height: auto; }
-nav:not(.links) { max-width: 760px; margin: 24px auto 0; padding: 0 24px; }
 @media (max-width: 600px) {
-  .home { width: calc(100% - 32px); padding-top: 34px; }
-  .intro { padding-right: 0; }
-  .mascot { position: static; float: right; width: 105px; height: 125px; margin: -8px 0 8px 12px; }
-  .cow { font-size: 12px; }
-  .intro p { font-size: 12px; }
+  .home { width: calc(100% - 32px); min-height: 100svh; padding: 24px 0; justify-content: flex-start; }
+  .intro { grid-template-columns: minmax(0, 1fr) 105px; gap: 12px; }
+  .mascot { max-height: 170px; }
+  .cow { font-size: 11px; margin-bottom: 14px; }
+  h1 { font-size: 25px; }
+  .identity p { font-size: 12px; }
   li { gap: 10px; }
   time { flex-basis: 78px; font-size: 10px; }
 }
-@media (min-width: 601px) and (max-height: 760px) {
-  .home { padding-top: 5vh; }
-  .cow { margin-bottom: 13px; }
-  .articles { margin-top: 20px; }
-  .projects { margin-top: 16px; }
+@media (min-width: 601px) and (max-height: 700px) {
+  .home { padding-top: 18px; padding-bottom: 18px; }
+  .mascot { max-height: 200px; }
+  .cow { margin-bottom: 12px; }
+  .links { margin-top: 16px; padding: 9px 0; }
+  .articles { margin-top: 18px; }
+  .projects { margin-top: 14px; }
+  footer { margin-top: 16px; }
 }
