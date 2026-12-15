@@ -27,19 +27,23 @@ a:hover { text-decoration: underline; }
   width: min(700px, 100%);
   margin: 0;
   padding: 0;
+  text-align: center;
 }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 170px;
   align-items: center;
   gap: 28px;
+  text-align: center;
 }
 .identity { min-width: 0; }
 .cow {
-  margin: 0 0 20px;
+  display: table;
+  margin: 0 auto 20px;
   color: var(--green);
   font: 13px/1.08 "Courier New", monospace;
   white-space: pre;
+  text-align: left;
 }
 .mascot {
   display: block;
@@ -56,13 +60,14 @@ h1 { margin: 0 0 12px; color: var(--green); font-size: 30px; font-weight: normal
   padding: 13px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  text-align: center;
 }
 .articles { margin-top: 28px; }
 .projects { margin-top: 22px; }
 h2 { margin: 0 0 10px; color: var(--fg); font-size: 18px; font-weight: bold; }
 ul { margin: 0; padding: 0; list-style: none; }
-li { display: flex; gap: 18px; padding: 4px 0; }
-time { flex: 0 0 90px; color: var(--muted); font-size: 12px; }
+li { display: flex; justify-content: center; gap: 18px; padding: 4px 0; }
+time { flex: 0 0 90px; color: var(--muted); font-size: 12px; text-align: right; }
 .projects p, .muted { margin: 0; color: var(--muted); }
 footer {
   margin-top: 28px;
@@ -70,6 +75,7 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 11px;
+  text-align: center;
 }
 @media (max-width: 600px) {
   body > main {
