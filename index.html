@@ -3,72 +3,107 @@ layout: default
 title: Home
 ---
 
-<nav class="site-nav">
-  <a class="brand" href="{{ '/' | relative_url }}">int2Eh<span>://</span></a>
-  <div class="nav-links">
-    <a href="#about">about</a>
-    <a href="#writing">writing</a>
-    <a href="#projects">projects</a>
-    <a href="#elsewhere">elsewhere</a>
-  </div>
-</nav>
+<div class="site-shell">
+  <aside class="sidebar">
+    <a class="site-id" href="{{ '/' | relative_url }}">int2Eh<span>.</span></a>
+    <p class="side-note">personal notes from the lower levels.</p>
 
-<div class="intro-mark">
-<pre class="cow">
-        (__)
-        (oo)
-  /------\\/
- / |    ||
-*  /\\---/\\
-   ~~   ~~
-</pre>
-<p class="cow-caption">this cow has read more CPU manuals than you. still can't center a div.</p>
+    <div class="side-block">
+      <p class="side-label">NAVIGATION</p>
+      <a class="side-link active" href="{{ '/' | relative_url }}">home</a>
+      <a class="side-link" href="#recent">recent writing</a>
+      <a class="side-link" href="#projects">projects</a>
+      <a class="side-link" href="#about">about</a>
+    </div>
+
+    <div class="side-block">
+      <p class="side-label">TOPICS</p>
+      <a class="side-link" href="#processor-architecture">processor architecture</a>
+      <a class="side-link" href="#windows-internals">windows internals</a>
+      <a class="side-link" href="#reverse-engineering">reverse engineering</a>
+      <a class="side-link" href="#freebsd">freebsd</a>
+    </div>
+
+    <div class="side-block side-out">
+      <p class="side-label">AROUND THE WEB</p>
+      <a class="side-link" href="https://github.com/lnt2eh">github ↗</a>
+      <a class="side-link" href="https://www.linkedin.com/in/int2eh/">linkedin ↗</a>
+    </div>
+
+    <p class="sidebar-foot">© 2026 int2Eh<br>built by hand. mostly.</p>
+  </aside>
+
+  <main class="content">
+    <header class="page-head" id="about">
+      <p class="kicker">NOTES, EXPERIMENTS & OCCASIONAL RANTS</p>
+      <h1>Matheus Santos</h1>
+      <p class="lede">I spend an unreasonable amount of time looking at how computers work below the surface. This is where the notes end up.</p>
+      <p class="tiny-aside">If something here is wrong, it's either a typo or a learning opportunity. Probably both.</p>
+    </header>
+
+    <section id="recent" class="content-section">
+      <div class="section-title">
+        <h2>Recent writing</h2>
+        <span>the newest rabbit holes</span>
+      </div>
+      {% if site.posts.size > 0 %}
+        <ul class="article-list">
+          {% for post in site.posts limit:10 %}
+            <li>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+              <div class="article-info">
+                <a class="article-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncate: 140 }}</p>{% endif %}
+                {% if post.categories.size > 0 %}<span class="article-meta">{{ post.categories | join: " / " }}</span>{% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">Nothing published yet. The drafts are currently winning.</p>
+      {% endif %}
+    </section>
+
+    <section class="topic-section" id="processor-architecture">
+      <h2>Processor architecture</h2>
+      {% assign topic_posts = site.posts | where_exp: "post", "post.categories contains 'processor-architecture'" %}
+      {% if topic_posts.size > 0 %}
+        {% for post in topic_posts limit:4 %}<p class="topic-link"><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></p>{% endfor %}
+      {% else %}<p class="topic-empty">No notes here yet. The silicon remains mysterious.</p>{% endif %}
+    </section>
+
+    <section class="topic-section" id="windows-internals">
+      <h2>Windows internals</h2>
+      {% assign topic_posts = site.posts | where_exp: "post", "post.categories contains 'windows-internals'" %}
+      {% if topic_posts.size > 0 %}
+        {% for post in topic_posts limit:4 %}<p class="topic-link"><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></p>{% endfor %}
+      {% else %}<p class="topic-empty">A collection of notes from places Microsoft probably didn't intend me to stare at.</p>{% endif %}
+    </section>
+
+    <section class="topic-section" id="reverse-engineering">
+      <h2>Reverse engineering</h2>
+      {% assign topic_posts = site.posts | where_exp: "post", "post.categories contains 'reverse-engineering'" %}
+      {% if topic_posts.size > 0 %}
+        {% for post in topic_posts limit:4 %}<p class="topic-link"><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></p>{% endfor %}
+      {% else %}<p class="topic-empty">Taking things apart. Putting most of them back together.</p>{% endif %}
+    </section>
+
+    <section class="topic-section" id="freebsd">
+      <h2>FreeBSD</h2>
+      {% assign topic_posts = site.posts | where_exp: "post", "post.categories contains 'freebsd'" %}
+      {% if topic_posts.size > 0 %}
+        {% for post in topic_posts limit:4 %}<p class="topic-link"><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></p>{% endfor %}
+      {% else %}<p class="topic-empty">Because apparently one operating system wasn't enough.</p>{% endif %}
+    </section>
+
+    <section id="projects" class="content-section projects">
+      <div class="section-title"><h2>Projects</h2><span>things that escaped the notebook</span></div>
+      <p><a class="article-title" href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> <span class="project-desc">— Windows internals research and tooling.</span></p>
+    </section>
+
+    <footer class="main-footer">
+      <span>int2Eh / end of transmission</span>
+      <span>no pop-ups, no life advice, no cookies.</span>
+    </footer>
+  </main>
 </div>
-
-<header id="about" class="intro">
-  <p class="eyebrow">PERSONAL NOTES / EST. whenever</p>
-  <h1>Matheus Santos</h1>
-  <p class="tagline">x86 · processor architecture · low-level stuff</p>
-  <p class="intro-copy">I read manuals so you don't have to. You're welcome. I also make mistakes, just with more hexadecimal involved.</p>
-</header>
-
-<section id="writing">
-  <div class="section-heading">
-    <h2>writing</h2>
-    <span class="muted">// words, not bytes</span>
-  </div>
-  {% if site.posts.size > 0 %}
-    <ul class="posts">
-      {% for post in site.posts %}
-        <li>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty-note">No articles yet. The silence is probably a feature.</p>
-  {% endif %}
-</section>
-
-<section id="projects">
-  <div class="section-heading">
-    <h2>projects</h2>
-    <span class="muted">// questionable life choices</span>
-  </div>
-  <p><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> <span class="muted">— Windows internals. Because user mode was getting too comfortable.</span></p>
-</section>
-
-<section class="small-note">
-  <p>Currently interested in processor architecture, operating systems, assembly and figuring out why something that should work doesn't.</p>
-</section>
-
-<footer id="elsewhere">
-  <span class="muted">find me elsewhere:</span>
-  <div class="links">
-    <a href="https://github.com/lnt2eh">github</a>
-    <a href="https://medium.com/@int2Eh">medium</a>
-    <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
-  </div>
-  <p class="footer-joke">No cookies. No newsletter. No growth hacking. Just text.</p>
-</footer>
