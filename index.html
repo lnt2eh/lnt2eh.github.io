@@ -3,39 +3,57 @@ layout: default
 title: Home
 ---
 
-<pre class="cow">
-        (__)
+<div class="wrap">
+  <header class="site-header">
+    <div class="eyebrow">personal notes / <a href="https://github.com/lnt2eh">github.com/lnt2eh</a></div>
+    <h1>int2Eh</h1>
+    <p class="tagline">Processor architecture, low-level code, and the occasional rabbit hole.</p>
+  </header>
+
+  <main>
+    <section aria-label="A note">
+      <pre class="cow">        (__)
         (oo)
-  /------\\/
+  /------\/
  / |    ||
-*  /\\---/\\
+*  /\---/\
    ~~   ~~
 
-this cow has read more CPU manuals than you.
-</pre>
+this cow has read more architecture manuals than you.</pre>
+      <p class="cow-note">No roadmap. Just notes from figuring things out.</p>
+    </section>
 
-<h1>Matheus Santos</h1>
-<p class="muted">x86 · processor architecture · low-level stuff</p>
+    <section id="articles">
+      <h2>Articles</h2>
+      {% if site.posts.size > 0 %}
+        {% for post in site.posts %}
+          <div class="entry">
+            <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
+            <a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty">Nothing here yet. The first write-up will show up when it's ready.</div>
+      {% endif %}
+    </section>
 
-<h2>projects</h2>
-<p><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> — Windows internals.</p>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="entry">
+        <span class="date">RESEARCH</span>
+        <a class="entry-title" href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a>
+        <span class="tagline">Windows internals notes and experiments.</span>
+      </div>
+    </section>
 
-<h2>writing</h2>
-{% if site.posts.size > 0 %}
-<ul class="posts">
-  {% for post in site.posts %}
-    <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </li>
-  {% endfor %}
-</ul>
-{% else %}
-<p class="muted">articles will appear here.</p>
-{% endif %}
+    <section>
+      <h2>Topics I keep coming back to</h2>
+      <p class="tagline topics">AMD64 / x86-64 · ARM64 · Assembly · CPU architecture · Windows internals · FreeBSD · Hypervisors · Reverse engineering</p>
+    </section>
+  </main>
 
-<p class="links">
-  <a href="https://github.com/lnt2eh">github</a>
-  <a href="https://medium.com/@int2Eh">medium</a>
-  <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
-</p>
+  <footer>
+    <span>© {{ site.time | date: "%Y" }} Matheus Santos</span>
+    <span><a href="https://github.com/lnt2eh">GitHub</a> · <a href="https://medium.com/@int2Eh">Medium</a> · <a href="https://www.linkedin.com/in/int2eh/">LinkedIn</a></span>
+  </footer>
+</div>
