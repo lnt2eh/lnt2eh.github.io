@@ -3,57 +3,56 @@ layout: default
 title: Home
 ---
 
-<div class="wrap">
-  <header class="site-header">
-    <div class="eyebrow">personal notes / <a href="https://github.com/lnt2eh">github.com/lnt2eh</a></div>
-    <h1>int2Eh</h1>
-    <p class="tagline">Processor architecture, low-level code, and the occasional rabbit hole.</p>
-  </header>
+<div class="screen">
+  <main class="terminal">
+    <div class="topline">
+      <span>_int2Eh</span>
+      <span>PERSONAL SYSTEM / EST. 2026</span>
+    </div>
 
-  <main>
-    <section aria-label="A note">
-      <pre class="cow">        (__)
-        (oo)
-  /------\/
- / |    ||
-*  /\---/\
-   ~~   ~~
+    <section class="identity">
+      <pre class="cow"> _________________________________
+/ This cow has read more CPU      \
+\ manuals than you.               /
+ ---------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||</pre>
 
-this cow has read more architecture manuals than you.</pre>
-      <p class="cow-note">No roadmap. Just notes from figuring things out.</p>
+      <h1>_int2Eh</h1>
+      <p class="statement">Don't ask me stupid questions. Have a doubt? Research it.</p>
+      <p class="aside">Ctrl+C, Ctrl+V is not a personality.</p>
+      <p class="aside quote">"ChatGPT, write me a hypervisor." Cool. Enjoy your triple fault.</p>
     </section>
 
-    <section id="articles">
-      <h2>Articles</h2>
+    <section class="work">
+      <div class="section-label">[ writing ]</div>
       {% if site.posts.size > 0 %}
-        {% for post in site.posts %}
-          <div class="entry">
-            <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
-            <a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          </div>
+        {% for post in site.posts limit:3 %}
+          <p class="entry"><span>{{ post.date | date: "%Y.%m.%d" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
         {% endfor %}
       {% else %}
-        <div class="empty">Nothing here yet. The first write-up will show up when it's ready.</div>
+        <p class="dim">No articles yet. Go read a manual.</p>
       {% endif %}
+
+      <div class="section-label projects-label">[ projects ]</div>
+      <p class="entry"><span>GITHUB</span><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a></p>
     </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="entry">
-        <span class="date">RESEARCH</span>
-        <a class="entry-title" href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a>
-        <span class="tagline">Windows internals notes and experiments.</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>Topics I keep coming back to</h2>
-      <p class="tagline topics">AMD64 / x86-64 · ARM64 · Assembly · CPU architecture · Windows internals · FreeBSD · Hypervisors · Reverse engineering</p>
-    </section>
+    <footer>
+      <a href="https://github.com/lnt2eh">github</a>
+      <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
+      <a href="https://medium.com/@int2Eh">medium</a>
+      <span class="status">[ system ready ]</span>
+    </footer>
   </main>
 
-  <footer>
-    <span>© {{ site.time | date: "%Y" }} Matheus Santos</span>
-    <span><a href="https://github.com/lnt2eh">GitHub</a> · <a href="https://medium.com/@int2Eh">Medium</a> · <a href="https://www.linkedin.com/in/int2eh/">LinkedIn</a></span>
-  </footer>
+  <div class="character-wrap" aria-hidden="true">
+    <img class="character" src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="">
+    <span class="character-tag">operator: _int2Eh</span>
+  </div>
+
+  <div class="screen-noise" aria-hidden="true"></div>
 </div>
