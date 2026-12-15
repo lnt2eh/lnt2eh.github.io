@@ -3,84 +3,43 @@ layout: default
 title: Home
 ---
 
-<div class="retro-page">
-  <header class="masthead">
-    <div class="masthead-top">
-      <span>*** WELCOME TO INT2EH'S CORNER OF THE INTERNET ***</span>
-      <span class="online">[ ONLINE ]</span>
-    </div>
-    <pre class="wordmark"> _       _   _____    _____ _     
-(_)_ __ | |_|___ /   |___  | |__  
-| | '_ \| __| |_ \     / /| '_ \ 
-| | | | | |_ ___) |   / /_| | | |
-|_|_| |_|\__|____/   /____|_| |_|</pre>
-    <p class="subtitle">LOW LEVEL PROGRAMMING / PROCESSOR ARCHITECTURE / SYSTEMS</p>
-  </header>
+<div class="home">
+  <img class="mascot" src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="_int2Eh">
 
-  <nav class="main-nav" aria-label="Main navigation">
-    <a href="#home">[ home ]</a>
-    <a href="#writing">[ writing ]</a>
-    <a href="#projects">[ projects ]</a>
-    <a href="https://github.com/lnt2eh">[ github ]</a>
-    <a href="https://www.linkedin.com/in/int2eh/">[ contact ]</a>
+  <h1>_int2Eh</h1>
+  <p>Don't ask me stupid questions. Have a doubt? Research it.</p>
+  <p>Ctrl+C, Ctrl+V is not a personality.</p>
+
+  <pre class="cow">        (__)
+        (oo)
+  /------\\/
+ / |    ||
+*  /\\---/\\
+   ~~   ~~</pre>
+  <p class="cow-line">this cow has read more CPU manuals than you.</p>
+
+  <nav>
+    <a href="#writing">writing</a> /
+    <a href="#projects">projects</a> /
+    <a href="https://github.com/lnt2eh">github</a> /
+    <a href="https://www.linkedin.com/in/int2eh/">linkedin</a>
   </nav>
 
-  <main id="home" class="main-grid">
-    <section class="left-column">
-      <div class="welcome-box">
-        <div class="box-heading">/ README.TXT</div>
-        <pre class="cow"> _________________________________
-/ This cow has read more CPU      \
-\ manuals than you.               /
- ---------------------------------
-        \   ^__^
-         \  (oo)\_______
-            (__)\       )\/\
-                ||----w |
-                ||     ||</pre>
-        <h1>_int2Eh</h1>
-        <p class="readme-line"><strong>Don't ask me stupid questions. Have a doubt? Research it.</strong></p>
-        <p class="readme-line"><em>Ctrl+C, Ctrl+V is not a personality.</em></p>
-        <p class="readme-line"><em>"ChatGPT, write me a hypervisor." Cool. Enjoy your triple fault.</em></p>
-      </div>
+  <section id="writing">
+    <h2>writing</h2>
+    {% if site.posts.size > 0 %}
+      <ul>
+        {% for post in site.posts limit:5 %}
+          <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Nothing published yet.</p>
+    {% endif %}
+  </section>
 
-      <section id="writing" class="content-box">
-        <div class="box-heading">/ WRITING</div>
-        {% if site.posts.size > 0 %}
-          <ul class="post-list">
-            {% for post in site.posts limit:4 %}
-              <li><span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-            {% endfor %}
-          </ul>
-        {% else %}
-          <p class="quiet">No articles published yet. Check back later.</p>
-        {% endif %}
-      </section>
-
-      <section id="projects" class="content-box">
-        <div class="box-heading">/ PROJECTS</div>
-        <p class="project-line"><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> <span class="quiet">— Windows internals research.</span></p>
-      </section>
-    </section>
-
-    <aside class="right-column">
-      <div class="mascot-frame">
-        <div class="box-heading">/ THE OPERATOR</div>
-        <img src="{{ '/assets/int2eh-character.webp' | relative_url }}" alt="int2Eh hooded mascot with neon green eyes" class="mascot">
-        <p class="mascot-caption">IDENTITY: _int2Eh</p>
-      </div>
-      <div class="system-box">
-        <div class="box-heading">/ SYSTEM INFO</div>
-        <p>USER: _int2Eh</p>
-        <p>INTERESTS: x86 / AMD64 / ASM</p>
-        <p>STATUS: <span class="online">DOING RESEARCH</span></p>
-      </div>
-    </aside>
-  </main>
-
-  <footer class="site-footer">
-    <span>© {{ site.time | date: "%Y" }} _int2Eh</span>
-    <span>HAND-CRAFTED HTML · NO FRAMEWORKS · NO NONSENSE</span>
-    <span><a href="https://github.com/lnt2eh">source</a></span>
-  </footer>
+  <section id="projects">
+    <h2>projects</h2>
+    <p><a href="https://github.com/lnt2eh/NtHadouken">NtHadouken</a> — Windows internals.</p>
+  </section>
 </div>
